@@ -67,12 +67,12 @@ const PAGE=location.href.split('#')[0];
 const $=i=>document.getElementById(i);
 const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
 const T={
-ru:{sub:'мне нужно тебе кое-что сказать',open:'Открыть',mine:'моя любовь',langs:'Я люблю тебя',langs2:'на всех языках мира',pair:'ты и я',days:n=>plural(n,'день вместе','дня вместе','дней вместе'),
+ru:{sub:'мне нужно тебе кое-что сказать',open:'Открыть',mine:'моя любовь',langs:'Я люблю тебя',langs2:'на всех языках мира',days:n=>plural(n,'день вместе','дня вместе','дней вместе'),
 span:(y,m,d)=>[y&&y+' '+plural(y,'год','года','лет'),m&&m+' '+plural(m,'месяц','месяца','месяцев'),d&&d+' '+plural(d,'день','дня','дней')].filter(Boolean).join(' '),
 letter:['Я долго искал слова и понял: одного языка мало, чтобы сказать, что ты для меня значишь.','С тобой даже обычный день становится особенным. Спасибо, что ты есть.'],
 q:['Ты будешь со мной?','Ты выйдешь за меня?'],yes:'Да',no:'Нет',sure:'Всё-таки нет',end:'Я люблю тебя',bye:'Спасибо за честность',again:'Ещё раз',edit:'Изменить',
 mt:'Признание',l1:'Имя любимого человека',l2:'Ваше имя',l3:'Вместе с какого дня (можно пропустить)',l4:'Язык',l5:'Вопрос',see:'Посмотреть',copy:'Скопировать',done:'Скопировано',fail:'Скопируйте ниже',note:'Отправьте эту ссылку: имя откроется сразу.'},
-uz:{sub:'senga bir gapim bor',open:'Ochish',mine:'mening sevgim',langs:'Men seni sevaman',langs2:'dunyoning barcha tillarida',pair:'sen va men',days:()=>'kun birgamiz',
+uz:{sub:'senga bir gapim bor',open:'Ochish',mine:'mening sevgim',langs:'Men seni sevaman',langs2:'dunyoning barcha tillarida',days:()=>'kun birgamiz',
 span:(y,m,d)=>[y&&y+' yil',m&&m+' oy',d&&d+' kun'].filter(Boolean).join(' '),
 letter:['Uzoq so‘z izladim va tushundim: sen men uchun kimligingni aytishga bitta til kamlik qiladi.','Sen bilan oddiy kun ham bayramga aylanadi. Borliging uchun rahmat.'],
 q:['Men bilan birga bo‘lasanmi?','Menga turmushga chiqasanmi?'],yes:'Ha',no:'Yo‘q',sure:'Baribir yo‘q',end:'Men seni sevaman',bye:'Rostgo‘yliging uchun rahmat',again:'Yana bir bor',edit:'O‘zgartirish',
@@ -184,9 +184,8 @@ function frame(now){
 
 /* story */
 function build(){
-  const L=t(),d=since(),up=s=>[...s.trim()][0].toUpperCase();
+  const L=t(),d=since();
   scenes=[{sec:6,shape:'heart',big:L.langs,small:L.langs2},{sec:6,word:toName(),big:L.mine}];
-  if(S.from.trim())scenes.push({sec:5,word:up(toName())+'+'+up(S.from),big:L.pair});
   if(d&&d.days>0)scenes.push({sec:8,word:String(d.days),big:L.days(d.days),small:L.span(d.y,d.m,d.d),clock:true});
   scenes.push({sec:14,shape:'heart',letter:true},{stop:true,shape:'heart',big:L.q[S.q-1],ask:true});
   $('bars').innerHTML=scenes.map(()=>'<i><b></b></i>').join('');
